@@ -1,6 +1,14 @@
 import SwiftUI
 
 struct HomeView: View {
+    @State private var viewModel: HomeViewModel
+    
+    init(foodRepository: FoodRepository) {
+        _viewModel = State(initialValue: HomeViewModel(
+            foodRepository: foodRepository
+        ))
+    }
+    
     var body: some View {
         NavigationStack{
             List {
@@ -9,8 +17,8 @@ struct HomeView: View {
                 }
                 
                 Section {
-                    ForEach(1...7, id: \.self) { i in
-                        Text("Item \(i)")
+                    ForEach(viewModel.foodEntries) { i in
+                        Text("Grams: \(i.grams)")
                     }
                 } header: {
                     HStack(alignment: .firstTextBaseline) {
@@ -26,7 +34,7 @@ struct HomeView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle(.homeTitle)
-            .navigationSubtitle("Wednesday 13 November")
+            .navigationSubtitle(viewModel.todayDate)
             .toolbar {
                 Menu {
                     Button(.homeMenuFeedback, systemImage: .iconFeedback) { }
@@ -39,7 +47,7 @@ struct HomeView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button {
-                    
+                    // TODO: Fix.
                 } label: {
                     Label(.homeButtonAddFood, systemImage: .iconAdd)
                         .font(.headline)
@@ -48,9 +56,16 @@ struct HomeView: View {
                 .controlSize(.large)
             }
         }
+        .task {
+            await viewModel.load()
+        }
     }
 }
 
 #Preview {
-    HomeView()
+    let dependencies = AppDependencies.preview()
+    
+    HomeView(
+        foodRepository: dependencies.foodRepository
+    )
 }
