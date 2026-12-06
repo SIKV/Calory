@@ -7,7 +7,7 @@ struct CaloryApp: App {
     
     var body: some Scene {
         WindowGroup {
-            HomeView(foodRepository: dependencies.foodRepository)
+            RouterView(dependencies: dependencies)
         }
     }
 }

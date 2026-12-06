@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct HomeView: View {
+    @Environment(Router.self) private var router
     @State private var viewModel: HomeViewModel
     
     init(foodRepository: FoodRepository) {
@@ -47,7 +48,7 @@ struct HomeView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button {
-                    // TODO: Fix.
+                    router.present(.addFood)
                 } label: {
                     Label(.homeButtonAddFood, systemImage: .iconAdd)
                         .font(.headline)
