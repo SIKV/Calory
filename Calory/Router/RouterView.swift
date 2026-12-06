@@ -2,8 +2,7 @@ import SwiftUI
 
 struct RouterView: View {
     @State private var router = Router()
-    
-    var dependencies: AppDependencies
+    let dependencies: AppDependencies
     
     var body: some View {
         NavigationStack(path: $router.path) {
