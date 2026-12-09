@@ -13,6 +13,7 @@ nonisolated struct Food: Identifiable, Hashable, Sendable {
     var logicalDay: LogicalDay
     var name: String
     var grams: Double
+    var calories: Double
     var protein: Double
     var fat: Double
     var carbs: Double

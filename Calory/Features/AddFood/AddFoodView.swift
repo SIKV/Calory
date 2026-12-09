@@ -3,11 +3,11 @@ import SwiftUI
 // MARK: - Field
 
 enum AddFoodField: CaseIterable, Hashable {
-    case weight, calories, protein, fat, carbs
+    case grams, calories, protein, fat, carbs
     
     var title: LocalizedStringResource {
         switch self {
-        case .weight: .addFoodWeightEaten
+        case .grams: .addFoodWeightEaten
         case .calories: .calories
         case .protein: .macronutrientProtein
         case .fat: .macronutrientFat
@@ -30,25 +30,25 @@ enum AddFoodField: CaseIterable, Hashable {
 
 struct AddFoodView: View {
     @Environment(Router.self) private var router
-    
-    @State private var weightText = ""
-    @State private var caloriesText = ""
-    @State private var proteinText = ""
-    @State private var fatText = ""
-    @State private var carbsText = ""
-    
+    @State private var viewModel: AddFoodViewModel
     @FocusState private var focusedField: AddFoodField?
+    
+    init(foodRepository: FoodRepository) {
+        _viewModel = State(initialValue: AddFoodViewModel(
+            foodRepository: foodRepository
+        ))
+    }
     
     var body: some View {
         List {
             Section {
                 AddFoodInputRow(
                     icon: .symbol(.iconWeight),
-                    title: AddFoodField.weight.title,
-                    unit: AddFoodField.weight.unit,
+                    title: AddFoodField.grams.title,
+                    unit: AddFoodField.grams.unit,
                     style: .prominent,
-                    field: .weight,
-                    text: $weightText,
+                    field: .grams,
+                    text: $viewModel.gramsText,
                     focus: $focusedField
                 )
             }
@@ -58,7 +58,7 @@ struct AddFoodView: View {
                     title: AddFoodField.calories.title,
                     unit: AddFoodField.calories.unit,
                     field: .calories,
-                    text: $caloriesText,
+                    text: $viewModel.caloriesText,
                     focus: $focusedField
                 )
                 AddFoodInputRow(
@@ -66,7 +66,7 @@ struct AddFoodView: View {
                     title: AddFoodField.protein.title,
                     unit: AddFoodField.protein.unit,
                     field: .protein,
-                    text: $proteinText,
+                    text: $viewModel.proteinText,
                     focus: $focusedField
                 )
                 AddFoodInputRow(
@@ -74,7 +74,7 @@ struct AddFoodView: View {
                     title: AddFoodField.fat.title,
                     unit: AddFoodField.fat.unit,
                     field: .fat,
-                    text: $fatText,
+                    text: $viewModel.fatText,
                     focus: $focusedField
                 )
                 AddFoodInputRow(
@@ -82,18 +82,19 @@ struct AddFoodView: View {
                     title: AddFoodField.carbs.title,
                     unit: AddFoodField.carbs.unit,
                     field: .carbs,
-                    text: $carbsText,
+                    text: $viewModel.carbsText,
                     focus: $focusedField
                 )
             }
             
-            // FIXME: Use real data.
             Section(.addFoodSummaryTitle) {
+                let total = viewModel.total
+                
                 AddFoodSummaryView(
-                    kcal: 467,
-                    protein: 20,
-                    fat: 8,
-                    carbs: 79
+                    kcal: total.calories,
+                    protein: total.protein,
+                    fat: total.fat,
+                    carbs: total.carbs
                 )
             }
         }
@@ -107,8 +108,12 @@ struct AddFoodView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(role: .confirm) {
-                    router.dismissSheet()
+                    Task { @MainActor in
+                        await viewModel.save()
+                        router.dismissSheet()
+                    }
                 }
+                .disabled(!viewModel.canSave)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -133,11 +138,15 @@ struct AddFoodView: View {
             }
         }
         .onAppear {
-            focusedField = .weight
+            focusedField = .grams
         }
     }
 }
 
 #Preview {
-    AddFoodView()
+    let dependencies = AppDependencies.preview()
+    
+    AddFoodView(
+        foodRepository: dependencies.foodRepository
+    )
 }

@@ -14,14 +14,14 @@ final class HomeViewModel {
     }
     
     func load() async {
-        let today = LogicalDay(.now, dayStartHour: 4) // TODO: Fix.
+        let today = LogicalDay(.now, dayStartHour: 4) // FIXME: Use value from settings.
         
         do {
             foodEntries = try await foodRepository.fetch(on: today)
         } catch {
-            // TODO: Fix.
+            // FIXME: Handle errors.
             foodEntries = []
         }
-        todayDate = "Placeholder" // TODO: Fix.
+        todayDate = "Placeholder" // FIXME: Show real data.
     }
 }

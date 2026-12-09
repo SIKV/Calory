@@ -14,16 +14,18 @@ nonisolated final class FoodModel {
     var logicalDay: Int
     var name: String
     var grams: Double
+    var calories: Double
     var protein: Double
     var fat: Double
     var carbs: Double
     
-    init(id: UUID, date: Date, logicalDay: Int, name: String, grams: Double, protein: Double, fat: Double, carbs: Double) {
+    init(id: UUID, date: Date, logicalDay: Int, name: String, grams: Double, calories: Double, protein: Double, fat: Double, carbs: Double) {
         self.id = id
         self.date = date
         self.logicalDay = logicalDay
         self.name = name
         self.grams = grams
+        self.calories = calories
         self.protein = protein
         self.fat = fat
         self.carbs = carbs
@@ -38,6 +40,7 @@ extension FoodModel {
             logicalDay: food.logicalDay.rawValue,
             name: food.name,
             grams: food.grams,
+            calories: food.calories,
             protein: food.protein,
             fat: food.fat,
             carbs: food.carbs
@@ -51,6 +54,7 @@ extension FoodModel {
             logicalDay: LogicalDay(logicalDay),
             name: name,
             grams: grams,
+            calories: calories,
             protein: protein,
             fat: fat,
             carbs: carbs
