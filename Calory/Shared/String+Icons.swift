@@ -1,5 +1,6 @@
 extension String {
     static let iconMore = "ellipsis"
+    static let iconSettings = "gear"
     static let iconFeedback = "envelope"
     static let iconPrivacy = "shield"
     static let iconInfo = "info.circle"
@@ -11,11 +12,14 @@ extension String {
     
     static let allIcons: [String] = [
         .iconMore,
+        .iconSettings,
         .iconFeedback,
         .iconPrivacy,
         .iconInfo,
         .iconAdd,
         .iconWeight,
         .iconCalories,
+        .iconArrowDown,
+        .iconHideKeyboard,
     ]
 }

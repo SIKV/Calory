@@ -26,20 +26,14 @@ struct RouterView: View {
             NavigationStack {
                 AddFoodView(foodRepository: dependencies.foodRepository)
             }
-        case .sendFeedback:
-            // TODO: Implement.
-            EmptyView()
         }
     }
     
     @ViewBuilder
     private func destination(for route: Route) -> some View {
         switch route {
-        case .addFood:
-            AddFoodView(foodRepository: dependencies.foodRepository)
-        case .sendFeedback:
-            // TODO: Implement.
-            EmptyView()
+        case .settings:
+            SettingsView()
         }
     }
 }

@@ -122,6 +122,17 @@
         }
       }
     },
+    "home.menu.settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "home.menu.version" : {
       "extractionState" : "manual",
       "localizations" : {

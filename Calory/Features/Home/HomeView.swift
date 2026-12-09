@@ -38,8 +38,16 @@ struct HomeView: View {
             .navigationSubtitle(viewModel.todayDate)
             .toolbar {
                 Menu {
-                    Button(.homeMenuFeedback, systemImage: .iconFeedback) { }
-                    Button(.homeMenuPrivacy, systemImage: .iconPrivacy) { }
+                    Button(.homeMenuSettings, systemImage: .iconSettings) {
+                        router.push(.settings)
+                    }
+                    Divider()
+                    Button(.homeMenuFeedback, systemImage: .iconFeedback) {
+                        
+                    }
+                    Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
+                        
+                    }
                     Divider()
                     Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
                 } label: {
