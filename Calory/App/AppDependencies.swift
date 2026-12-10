@@ -2,6 +2,7 @@ import SwiftData
 
 @MainActor
 struct AppDependencies {
+    let appSettings: AppSettings
     let foodRepository: FoodRepository
 
     static func live() -> AppDependencies {
@@ -22,6 +23,7 @@ struct AppDependencies {
 
     private static func make(container: ModelContainer) -> AppDependencies {
         AppDependencies(
+            appSettings: AppSettings(),
             foodRepository: SwiftDataFoodRepository(modelContainer: container)
         )
     }

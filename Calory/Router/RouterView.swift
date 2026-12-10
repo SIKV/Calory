@@ -24,7 +24,9 @@ struct RouterView: View {
         switch sheet {
         case .addFood:
             NavigationStack {
-                AddFoodView(foodRepository: dependencies.foodRepository)
+                AddFoodView(
+                    foodRepository: dependencies.foodRepository
+                )
             }
         }
     }
@@ -33,7 +35,9 @@ struct RouterView: View {
     private func destination(for route: Route) -> some View {
         switch route {
         case .settings:
-            SettingsView()
+            SettingsView(
+                appSettings: dependencies.appSettings
+            )
         }
     }
 }

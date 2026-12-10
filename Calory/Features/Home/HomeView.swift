@@ -11,59 +11,57 @@ struct HomeView: View {
     }
     
     var body: some View {
-        NavigationStack{
-            List {
-                Section {
-                    SummaryView()
+        List {
+            Section {
+                SummaryView()
+            }
+            
+            Section {
+                ForEach(viewModel.foodEntries) { i in
+                    Text("Grams: \(i.grams)")
                 }
-                
-                Section {
-                    ForEach(viewModel.foodEntries) { i in
-                        Text("Grams: \(i.grams)")
-                    }
-                } header: {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(.homeEntriesTitle)
-                            .font(.title2.bold())
-                            .foregroundStyle(.black)
-                        Spacer()
-                        Text(.homeEntriesSubtitle(gram: 0))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+            } header: {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(.homeEntriesTitle)
+                        .font(.title2.bold())
+                        .foregroundStyle(.black)
+                    Spacer()
+                    Text(.homeEntriesSubtitle(gram: 0))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
             }
-            .listStyle(.insetGrouped)
-            .navigationTitle(.homeTitle)
-            .navigationSubtitle(viewModel.todayDate)
-            .toolbar {
-                Menu {
-                    Button(.homeMenuSettings, systemImage: .iconSettings) {
-                        router.push(.settings)
-                    }
-                    Divider()
-                    Button(.homeMenuFeedback, systemImage: .iconFeedback) {
-                        
-                    }
-                    Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
-                        
-                    }
-                    Divider()
-                    Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
-                } label: {
-                    Label(.homeMenuMore, systemImage: .iconMore)
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(.homeTitle)
+        .navigationSubtitle(viewModel.todayDate)
+        .toolbar {
+            Menu {
+                Button(.homeMenuSettings, systemImage: .iconSettings) {
+                    router.push(.settings)
                 }
-            }
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    router.present(.addFood)
-                } label: {
-                    Label(.homeButtonAddFood, systemImage: .iconAdd)
-                        .font(.headline)
+                Divider()
+                Button(.homeMenuFeedback, systemImage: .iconFeedback) {
+                    
                 }
-                .buttonStyle(.glass)
-                .controlSize(.large)
+                Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
+                    
+                }
+                Divider()
+                Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
+            } label: {
+                Label(.homeMenuMore, systemImage: .iconMore)
             }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                router.present(.addFood)
+            } label: {
+                Label(.homeButtonAddFood, systemImage: .iconAdd)
+                    .font(.headline)
+            }
+            .buttonStyle(.glass)
+            .controlSize(.large)
         }
         .task {
             await viewModel.load()
