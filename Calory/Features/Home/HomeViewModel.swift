@@ -5,16 +5,23 @@ import Observation
 @Observable
 final class HomeViewModel {
     private(set) var foodEntries: [Food] = []
-    private(set) var todayDate = ""
+    private(set) var dayStartHour: Int = 0
     
+    private let appSettings: AppSettings
     private let foodRepository: FoodRepository
     
-    init(foodRepository: FoodRepository) {
+    init(
+        appSettings: AppSettings,
+        foodRepository: FoodRepository
+    ) {
+        self.appSettings = appSettings
         self.foodRepository = foodRepository
+        
+        self.dayStartHour = appSettings.dayStartHour
     }
     
     func load() async {
-        let today = LogicalDay(.now, dayStartHour: 4) // FIXME: Use value from settings.
+        let today = appSettings.logicalDay(for: .now)
         
         do {
             foodEntries = try await foodRepository.fetch(on: today)
@@ -22,6 +29,5 @@ final class HomeViewModel {
             // FIXME: Handle errors.
             foodEntries = []
         }
-        todayDate = "Placeholder" // FIXME: Show real data.
     }
 }

@@ -9,6 +9,7 @@ extension String {
     static let iconCalories = "flame"
     static let iconArrowDown = "arrow.down"
     static let iconHideKeyboard = "keyboard.chevron.compact.down"
+    static let iconMoon = "moon"
     
     static let allIcons: [String] = [
         .iconMore,
@@ -21,5 +22,6 @@ extension String {
         .iconCalories,
         .iconArrowDown,
         .iconHideKeyboard,
+        .iconMoon,
     ]
 }

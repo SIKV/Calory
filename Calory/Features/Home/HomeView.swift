@@ -4,8 +4,12 @@ struct HomeView: View {
     @Environment(Router.self) private var router
     @State private var viewModel: HomeViewModel
     
-    init(foodRepository: FoodRepository) {
+    init(
+        appSettings: AppSettings,
+        foodRepository: FoodRepository
+    ) {
         _viewModel = State(initialValue: HomeViewModel(
+            appSettings: appSettings,
             foodRepository: foodRepository
         ))
     }
@@ -34,23 +38,30 @@ struct HomeView: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(.homeTitle)
-        .navigationSubtitle(viewModel.todayDate)
         .toolbar {
-            Menu {
-                Button(.homeMenuSettings, systemImage: .iconSettings) {
-                    router.push(.settings)
+            ToolbarItem(placement: .largeSubtitle) {
+                TodayView(
+                    dayStartHour: viewModel.dayStartHour
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button(.homeMenuSettings, systemImage: .iconSettings) {
+                        router.push(.settings)
+                    }
+                    Divider()
+                    Button(.homeMenuFeedback, systemImage: .iconFeedback) {
+                        
+                    }
+                    Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
+                        
+                    }
+                    Divider()
+                    Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
+                } label: {
+                    Label(.homeMenuMore, systemImage: .iconMore)
                 }
-                Divider()
-                Button(.homeMenuFeedback, systemImage: .iconFeedback) {
-                    
-                }
-                Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
-                    
-                }
-                Divider()
-                Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
-            } label: {
-                Label(.homeMenuMore, systemImage: .iconMore)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -73,6 +84,7 @@ struct HomeView: View {
     let dependencies = AppDependencies.preview()
     
     HomeView(
+        appSettings: dependencies.appSettings,
         foodRepository: dependencies.foodRepository
     )
 }

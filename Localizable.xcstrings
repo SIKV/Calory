@@ -177,6 +177,17 @@
         }
       }
     },
+    "home.today.ends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ends %1$(hour)@"
+          }
+        }
+      }
+    },
     "kilocalories.short" : {
       "extractionState" : "manual",
       "localizations" : {

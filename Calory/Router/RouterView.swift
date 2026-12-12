@@ -7,6 +7,7 @@ struct RouterView: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             HomeView(
+                appSettings: dependencies.appSettings,
                 foodRepository: dependencies.foodRepository
             )
             .navigationDestination(for: Route.self) { route in
