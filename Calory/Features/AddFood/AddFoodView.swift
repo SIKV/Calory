@@ -58,7 +58,7 @@ struct AddFoodView: View {
                     title: AddFoodField.calories.title,
                     unit: AddFoodField.calories.unit,
                     field: .calories,
-                    text: $viewModel.caloriesText,
+                    text: $viewModel.kcalText,
                     focus: $focusedField
                 )
                 AddFoodInputRow(
@@ -91,7 +91,7 @@ struct AddFoodView: View {
                 let total = viewModel.total
                 
                 AddFoodSummaryView(
-                    kcal: total.calories,
+                    kcal: total.kcal,
                     protein: total.protein,
                     fat: total.fat,
                     carbs: total.carbs

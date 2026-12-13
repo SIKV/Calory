@@ -56,7 +56,7 @@ struct FoodEntryView: View {
         logicalDay: LogicalDay(0),
         name: "",
         grams: 100,
-        calories: 165,
+        kcal: 165,
         protein: 31,
         fat: 3.6,
         carbs: 0

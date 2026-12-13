@@ -12,14 +12,14 @@ final class AddFoodViewModel {
     
     // Raw text from the fields (per 100 g)
     var gramsText = ""
-    var caloriesText = ""
+    var kcalText = ""
     var proteinText = ""
     var fatText = ""
     var carbsText = ""
     
     var per100g: Nutrients {
         Nutrients(
-            calories: Self.parse(caloriesText) ?? 0,
+            kcal: Self.parse(kcalText) ?? 0,
             protein: Self.parse(proteinText) ?? 0,
             fat: Self.parse(fatText) ?? 0,
             carbs: Self.parse(carbsText) ?? 0
@@ -52,7 +52,7 @@ final class AddFoodViewModel {
             logicalDay: LogicalDay(date, dayStartHour: 4), // FIXME: Use value from settings.
             name: "", // Not used for now.
             grams: grams,
-            calories: total.calories,
+            kcal: total.kcal,
             protein: total.protein,
             fat: total.fat,
             carbs: total.carbs
