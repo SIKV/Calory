@@ -20,7 +20,7 @@ struct TodayView: View {
                 Text(day, format: .dateTime.month(.abbreviated).day().year())
                 
                 if boundary.isLateNight(now) {
-                    Text("·")
+                    Text(.dotDelimiter)
                     HStack(spacing: 4) {
                         Image(systemName: .iconMoon)
                             .imageScale(.small)

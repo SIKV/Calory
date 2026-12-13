@@ -56,6 +56,28 @@
         }
       }
     },
+    "dotDelimiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        }
+      }
+    },
+    "grams.short.withValue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(value)@ g"
+          }
+        }
+      }
+    },
     "home.button.addFood" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -195,6 +217,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "kcal"
+          }
+        }
+      }
+    },
+    "kilocalories.short.withValue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(value)@ kcal"
           }
         }
       }

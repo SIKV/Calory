@@ -4,7 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class HomeViewModel {
-    private(set) var foodEntries: [Food] = []
+    private(set) var foodEntries: [FoodUiModel] = []
     private(set) var dayStartHour: Int = 0
     
     private let appSettings: AppSettings
@@ -24,7 +24,7 @@ final class HomeViewModel {
         let today = appSettings.logicalDay(for: .now)
         
         do {
-            foodEntries = try await foodRepository.fetch(on: today)
+            foodEntries = try await foodRepository.fetch(on: today).map(FoodUiModel.init)
         } catch {
             // FIXME: Handle errors.
             foodEntries = []

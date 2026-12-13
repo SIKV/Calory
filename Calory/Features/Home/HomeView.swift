@@ -21,8 +21,8 @@ struct HomeView: View {
             }
             
             Section {
-                ForEach(viewModel.foodEntries) { i in
-                    Text("Grams: \(i.grams)")
+                ForEach(viewModel.foodEntries) { food in
+                    FoodEntryView(food: food)
                 }
             } header: {
                 HStack(alignment: .firstTextBaseline) {
