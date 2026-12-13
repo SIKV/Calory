@@ -7,7 +7,7 @@ struct MacronutrientStatView: View {
     let color: Color
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack {
                 Circle()
                     .fill(color)
@@ -16,7 +16,7 @@ struct MacronutrientStatView: View {
                     .font(.subheadline.bold())
                     .foregroundStyle(.secondary)
             }
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 Text("\(value)")
                     .font(.title2.bold())
                     .foregroundStyle(.primary)

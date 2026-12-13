@@ -26,6 +26,7 @@ struct RouterView: View {
         case .addFood:
             NavigationStack {
                 AddFoodView(
+                    appSettings: dependencies.appSettings,
                     foodRepository: dependencies.foodRepository
                 )
             }

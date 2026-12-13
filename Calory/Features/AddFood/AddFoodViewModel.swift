@@ -4,9 +4,11 @@ import Observation
 @MainActor
 @Observable
 final class AddFoodViewModel {
+    private let appSettings: AppSettings
     private let foodRepository: FoodRepository
     
-    init(foodRepository: FoodRepository) {
+    init(appSettings: AppSettings, foodRepository: FoodRepository) {
+        self.appSettings = appSettings
         self.foodRepository = foodRepository
     }
     
@@ -49,7 +51,7 @@ final class AddFoodViewModel {
         let food = Food(
             id: UUID(),
             date: date,
-            logicalDay: LogicalDay(date, dayStartHour: 4), // FIXME: Use value from settings.
+            logicalDay: appSettings.logicalDay(for: date),
             name: "", // Not used for now.
             grams: grams,
             kcal: total.kcal,

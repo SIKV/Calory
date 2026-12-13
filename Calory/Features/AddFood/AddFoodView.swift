@@ -33,8 +33,9 @@ struct AddFoodView: View {
     @State private var viewModel: AddFoodViewModel
     @FocusState private var focusedField: AddFoodField?
     
-    init(foodRepository: FoodRepository) {
+    init(appSettings: AppSettings, foodRepository: FoodRepository) {
         _viewModel = State(initialValue: AddFoodViewModel(
+            appSettings: appSettings,
             foodRepository: foodRepository
         ))
     }
@@ -126,7 +127,7 @@ struct AddFoodView: View {
                         }
                         .buttonStyle(.glassProminent)
                     } else {
-                        Button("Hide keyboard", systemImage: .iconHideKeyboard) {
+                        Button(.addFoodButtonHideKeyboard, systemImage: .iconHideKeyboard) {
                             focusedField = nil
                         }
                         .labelStyle(.iconOnly)
@@ -147,6 +148,7 @@ struct AddFoodView: View {
     let dependencies = AppDependencies.preview()
     
     AddFoodView(
+        appSettings: dependencies.appSettings,
         foodRepository: dependencies.foodRepository
     )
 }

@@ -7,7 +7,7 @@ struct AddFoodSummaryView: View {
     let carbs: Double
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .firstTextBaseline) {
                 Text(kcal, format: .number.precision(.fractionLength(0...1)))
                     .font(.system(size: 40, weight: .bold))
@@ -41,7 +41,7 @@ struct AddFoodSummaryView: View {
                 Spacer()
             }
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, Spacing.s)
     }
 }
 

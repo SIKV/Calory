@@ -16,12 +16,12 @@ struct TodayView: View {
             let now = context.date
             let day = boundary.logicalDay(for: now)
             
-            HStack(spacing: 6) {
+            HStack(spacing: Spacing.s) {
                 Text(day, format: .dateTime.month(.abbreviated).day().year())
                 
                 if boundary.isLateNight(now) {
                     Text(.dotDelimiter)
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xs) {
                         Image(systemName: .iconMoon)
                             .imageScale(.small)
                         Text(.homeTodayEnds(hour: boundary.startTimeText))
