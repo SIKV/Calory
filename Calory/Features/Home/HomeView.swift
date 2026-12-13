@@ -17,7 +17,9 @@ struct HomeView: View {
     var body: some View {
         List {
             Section {
-                SummaryView()
+                SummaryView(
+                    totals: viewModel.totals
+                )
             }
             
             Section {
@@ -28,10 +30,10 @@ struct HomeView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(.homeEntriesTitle)
                         .font(.title2.bold())
-                        .foregroundStyle(.black)
+                    
                     Spacer()
-                    Text(.homeEntriesSubtitle(gram: 0))
-                        .font(.subheadline)
+                    
+                    Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
                         .foregroundStyle(.secondary)
                 }
             }

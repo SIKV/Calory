@@ -3,12 +3,12 @@ import SwiftData
 
 nonisolated struct FoodUiModel: Identifiable, Hashable, Sendable {
     let id: UUID
-    var time: String
-    var kcal: String
-    var grams: String
-    var protein: String
-    var fat: String
-    var carbs: String
+    let time: String
+    let kcal: String
+    let grams: String
+    let protein: String
+    let fat: String
+    let carbs: String
     
     init(food: Food) {
         self.id = food.id

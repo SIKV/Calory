@@ -1,6 +1,12 @@
 import SwiftUI
 
 struct SummaryView: View {
+    private let totals: TotalsUiModel
+    
+    init(totals: TotalsUiModel) {
+        self.totals = totals
+    }
+    
     var body: some View {
         VStack {
             HStack {
@@ -8,18 +14,18 @@ struct SummaryView: View {
                     Text(.homeSummaryTitle)
                         .font(.subheadline.bold())
                         .foregroundStyle(.secondary)
-                    Text("0")
+                    Text(totals.kcal)
                         .font(.system(size: 50, weight: .black))
-                    Text(.homeSummarySubtitle(entries: 0))
+                    Text(.homeSummarySubtitle(entries: totals.entries))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
                 DonutRingView(
                     segments: [
-                        .init(value: 0, color: .indigo),
-                        .init(value: 0, color: .orange),
-                        .init(value: 0, color: .cyan),
+                        .init(value: totals.protein, color: Macronutrient.protein.color),
+                        .init(value: totals.fat, color: Macronutrient.fat.color),
+                        .init(value: totals.carbs, color: Macronutrient.carbs.color),
                     ]
                 )
                 .frame(width: 100, height: 100)
@@ -28,21 +34,21 @@ struct SummaryView: View {
             HStack {
                 MacronutrientStatView(
                     title: .macronutrientProtein,
-                    value: 0,
+                    value: totals.proteinFormatted,
                     unit: .macronutrientUnit,
                     color: Macronutrient.protein.color,
                 )
                 Spacer()
                 MacronutrientStatView(
                     title: .macronutrientFat,
-                    value: 0,
+                    value: totals.fatFormatted,
                     unit: .macronutrientUnit,
                     color: Macronutrient.fat.color
                 )
                 Spacer()
                 MacronutrientStatView(
                     title: .macronutrientCarbs,
-                    value: 0,
+                    value: totals.carbsFormatted,
                     unit: .macronutrientUnit,
                     color: Macronutrient.carbs.color
                 )
@@ -53,6 +59,10 @@ struct SummaryView: View {
 }
 
 #Preview {
-    SummaryView()
-        .padding()
+    let totals = TotalsUiModel(kcal: 100, entries: 5, protein: 50, fat: 25, carbs: 25, grams: 300)
+    
+    SummaryView(
+        totals: totals
+    )
+    .padding()
 }

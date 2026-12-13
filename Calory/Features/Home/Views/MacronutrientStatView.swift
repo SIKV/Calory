@@ -2,7 +2,7 @@ import SwiftUI
 
 struct MacronutrientStatView: View {
     let title: LocalizedStringResource
-    let value: Int
+    let value: String
     let unit: LocalizedStringResource
     let color: Color
     
@@ -17,7 +17,7 @@ struct MacronutrientStatView: View {
                     .foregroundStyle(.secondary)
             }
             HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
-                Text("\(value)")
+                Text(value)
                     .font(.title2.bold())
                     .foregroundStyle(.primary)
                     .contentTransition(.numericText())
@@ -32,7 +32,7 @@ struct MacronutrientStatView: View {
 #Preview {
     MacronutrientStatView(
         title: "Protein",
-        value: 120,
+        value: "50",
         unit: "g",
         color: .indigo
     )

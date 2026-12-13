@@ -106,7 +106,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$(gram)lld g eaten"
+            "value" : "%(grams)@ g eaten"
           }
         }
       }

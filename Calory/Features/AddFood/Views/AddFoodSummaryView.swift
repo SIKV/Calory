@@ -46,5 +46,5 @@ struct AddFoodSummaryView: View {
 }
 
 #Preview {
-    SummaryView()
+    AddFoodSummaryView(kcal: 400, protein: 100, fat: 25, carbs: 250)
 }
