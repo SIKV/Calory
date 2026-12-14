@@ -2,6 +2,10 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Router.self) private var router
+    
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.verticalSizeClass) private var vSize
+    
     @State private var viewModel: HomeViewModel
     
     init(
@@ -15,30 +19,13 @@ struct HomeView: View {
     }
     
     var body: some View {
-        List {
-            Section {
-                SummaryView(
-                    totals: viewModel.totals
-                )
-            }
-            
-            Section {
-                ForEach(viewModel.foodEntries) { food in
-                    FoodEntryView(food: food)
-                }
-            } header: {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(.homeEntriesTitle)
-                        .font(.title2.bold())
-                    
-                    Spacer()
-                    
-                    Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
-                        .foregroundStyle(.secondary)
-                }
+        Group {
+            if hSize == .regular || vSize == .compact { // iPad, Duo open, or any phone in landscape.
+                splitView
+            } else {
+                phoneView
             }
         }
-        .listStyle(.insetGrouped)
         .navigationTitle(.homeTitle)
         .toolbar {
             ToolbarItem(placement: .largeSubtitle) {
@@ -79,6 +66,69 @@ struct HomeView: View {
         .task {
             await viewModel.load()
         }
+    }
+    
+    @ViewBuilder
+    private var splitView: some View {
+        HStack(alignment: .top) {
+            List {
+                Section {
+                    SummaryView(
+                        totals: viewModel.totals
+                    )
+                }
+            }
+            .padding(.trailing, Spacing.xs)
+            
+            List {
+                Section {
+                    ForEach(viewModel.foodEntries) { food in
+                        FoodEntryView(food: food)
+                    }
+                } header: {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(.homeEntriesTitle)
+                            .font(.title2.bold())
+                        
+                        Spacer()
+                        
+                        Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(.leading, Spacing.xs)
+        }
+        .listStyle(.insetGrouped)
+        .padding(.horizontal, Spacing.xs * 2)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+    }
+    
+    @ViewBuilder
+    private var phoneView: some View {
+        List {
+            Section {
+                SummaryView(
+                    totals: viewModel.totals
+                )
+            }
+            Section {
+                ForEach(viewModel.foodEntries) { food in
+                    FoodEntryView(food: food)
+                }
+            } header: {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(.homeEntriesTitle)
+                        .font(.title2.bold())
+                    
+                    Spacer()
+                    
+                    Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
     }
 }
 
