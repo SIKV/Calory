@@ -23,7 +23,7 @@ struct HomeView: View {
             if hSize == .regular || vSize == .compact { // iPad, Duo open, or any phone in landscape.
                 splitView
             } else {
-                phoneView
+                phonePortraitView
             }
         }
         .navigationTitle(.homeTitle)
@@ -80,7 +80,49 @@ struct HomeView: View {
             }
             .padding(.trailing, Spacing.xs)
             
-            List {
+            if viewModel.foodEntries.isEmpty {
+                NoFoodLoggedView()
+                    .listRowBackground(Color.clear)
+                    .padding(.leading, Spacing.xs)
+            } else {
+                List {
+                    Section {
+                        ForEach(viewModel.foodEntries) { food in
+                            FoodEntryView(food: food)
+                        }
+                    } header: {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(.homeEntriesTitle)
+                                .font(.title2.bold())
+                            
+                            Spacer()
+                            
+                            Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .padding(.leading, Spacing.xs)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .padding(.horizontal, Spacing.xs * 2)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+    }
+    
+    @ViewBuilder
+    private var phonePortraitView: some View {
+        List {
+            Section {
+                SummaryView(
+                    totals: viewModel.totals
+                )
+            }
+            
+            if viewModel.foodEntries.isEmpty {
+                NoFoodLoggedView()
+                    .listRowBackground(Color.clear)
+            } else {
                 Section {
                     ForEach(viewModel.foodEntries) { food in
                         FoodEntryView(food: food)
@@ -95,36 +137,6 @@ struct HomeView: View {
                         Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
                             .foregroundStyle(.secondary)
                     }
-                }
-            }
-            .padding(.leading, Spacing.xs)
-        }
-        .listStyle(.insetGrouped)
-        .padding(.horizontal, Spacing.xs * 2)
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
-    }
-    
-    @ViewBuilder
-    private var phoneView: some View {
-        List {
-            Section {
-                SummaryView(
-                    totals: viewModel.totals
-                )
-            }
-            Section {
-                ForEach(viewModel.foodEntries) { food in
-                    FoodEntryView(food: food)
-                }
-            } header: {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(.homeEntriesTitle)
-                        .font(.title2.bold())
-                    
-                    Spacer()
-                    
-                    Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
-                        .foregroundStyle(.secondary)
                 }
             }
         }

@@ -177,6 +177,28 @@
         }
       }
     },
+    "home.noFoodLogged.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Add Food to log what you ate today."
+          }
+        }
+      }
+    },
+    "home.noFoodLogged.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Food Logged"
+          }
+        }
+      }
+    },
     "home.summary.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
