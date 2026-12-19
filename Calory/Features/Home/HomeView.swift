@@ -10,11 +10,13 @@ struct HomeView: View {
     
     init(
         appSettings: AppSettings,
-        foodRepository: FoodRepository
+        foodRepository: FoodRepository,
+        feedbackService: FeedbackService
     ) {
         _viewModel = State(initialValue: HomeViewModel(
             appSettings: appSettings,
-            foodRepository: foodRepository
+            foodRepository: foodRepository,
+            feedbackService: feedbackService
         ))
     }
     
@@ -41,7 +43,7 @@ struct HomeView: View {
                     }
                     Divider()
                     Button(.homeMenuFeedback, systemImage: .iconFeedback) {
-                        
+                        Task { await viewModel.sendFeedback() }
                     }
                     Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
                         
@@ -52,6 +54,12 @@ struct HomeView: View {
                     Label(.homeMenuMore, systemImage: .iconMore)
                 }
             }
+        }
+        .alert(Text(.feedbackErrorTitle), isPresented: $viewModel.showFeedbackError) {
+            Button(.feedbackButtonCopyEmail) { viewModel.copyFeedbackEmail() }
+            Button(.commonCancel, role: .cancel) {}
+        } message: {
+            Text(.feedbackErrorDescription(email: viewModel.getFeedbackEmail()))
         }
         .safeAreaInset(edge: .bottom) {
             Button {
@@ -149,6 +157,7 @@ struct HomeView: View {
     
     HomeView(
         appSettings: dependencies.appSettings,
-        foodRepository: dependencies.foodRepository
+        foodRepository: dependencies.foodRepository,
+        feedbackService: dependencies.feedbackService
     )
 }

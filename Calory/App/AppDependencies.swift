@@ -4,6 +4,7 @@ import SwiftData
 struct AppDependencies {
     let appSettings: AppSettings
     let foodRepository: FoodRepository
+    let feedbackService: FeedbackService
 
     static func live() -> AppDependencies {
         make(container: makeContainer(inMemory: false))
@@ -24,7 +25,8 @@ struct AppDependencies {
     private static func make(container: ModelContainer) -> AppDependencies {
         AppDependencies(
             appSettings: AppSettings(),
-            foodRepository: SwiftDataFoodRepository(modelContainer: container)
+            foodRepository: SwiftDataFoodRepository(modelContainer: container),
+            feedbackService: FeedbackService()
         )
     }
 

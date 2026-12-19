@@ -8,7 +8,8 @@ struct RouterView: View {
         NavigationStack(path: $router.path) {
             HomeView(
                 appSettings: dependencies.appSettings,
-                foodRepository: dependencies.foodRepository
+                foodRepository: dependencies.foodRepository,
+                feedbackService: dependencies.feedbackService
             )
             .navigationDestination(for: Route.self) { route in
                 destination(for: route)
