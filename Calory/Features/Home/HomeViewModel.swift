@@ -7,6 +7,7 @@ final class HomeViewModel {
     private(set) var totals: TotalsUiModel = .zero
     private(set) var foodEntries: [FoodUiModel] = []
     private(set) var dayStartHour: Int = 0
+    private(set) var appVersion: String = ""
     
     var showFeedbackError = false
     
@@ -22,8 +23,8 @@ final class HomeViewModel {
         self.appSettings = appSettings
         self.foodRepository = foodRepository
         self.feedbackService = feedbackService
-        
         self.dayStartHour = appSettings.dayStartHour
+        self.appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
     
     func observe() async {

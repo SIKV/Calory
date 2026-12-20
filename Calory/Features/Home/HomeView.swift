@@ -49,7 +49,7 @@ struct HomeView: View {
                         
                     }
                     Divider()
-                    Label(.homeMenuVersion(version: "1.0 (1)"), systemImage: .iconInfo)
+                    Label(.homeMenuVersion(version: viewModel.appVersion), systemImage: .iconInfo)
                 } label: {
                     Label(.homeMenuMore, systemImage: .iconMore)
                 }
