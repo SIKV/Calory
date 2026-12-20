@@ -41,7 +41,9 @@ final class HomeViewModel {
                     grams: foods.reduce(0) { $0 + $1.grams }
                 )
                 
-                self.foodEntries = foods.map(FoodUiModel.init)
+                self.foodEntries = foods
+                    .map(FoodUiModel.init)
+                    .reversed()
             }
         } catch {
             // TODO: Implement.
