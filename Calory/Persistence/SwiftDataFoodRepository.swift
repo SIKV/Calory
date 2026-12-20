@@ -4,23 +4,42 @@ import SwiftData
 @ModelActor
 actor SwiftDataFoodRepository: FoodRepository {
 
-    func fetch(on logicalDay: LogicalDay) throws -> [Food] {
-        let descriptor = FetchDescriptor<FoodModel>(
-            predicate: #Predicate { $0.logicalDay == logicalDay.rawValue },
-            sortBy: [SortDescriptor(\.date)]
-        )
-    
-        return try modelContext.fetch(descriptor).map(\.domain)
+    nonisolated func foods(on logicalDay: LogicalDay) -> AsyncThrowingStream<[Food], Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    let saves = NotificationCenter.default.notifications(named: ModelContext.didSave)
+                    continuation.yield(try await self.load(logicalDay))
+                    for await _ in saves {
+                        continuation.yield(try await self.load(logicalDay))
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in
+                task.cancel()
+            }
+        }
     }
     
     func add(_ food: Food) throws {
         modelContext.insert(FoodModel(food))
         try modelContext.save()
-    
     }
     
     func delete(id: UUID) throws {
         try modelContext.delete(model: FoodModel.self, where: #Predicate { $0.id == id })
         try modelContext.save()
+    }
+    
+    private func load(_ logicalDay: LogicalDay) throws -> [Food] {
+        let descriptor = FetchDescriptor<FoodModel>(
+            predicate: #Predicate { $0.logicalDay == logicalDay.rawValue },
+            sortBy: [SortDescriptor(\.date)]
+        )
+        
+        return try modelContext.fetch(descriptor).map(\.domain)
     }
 }

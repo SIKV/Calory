@@ -72,7 +72,7 @@ struct HomeView: View {
             .controlSize(.large)
         }
         .task {
-            await viewModel.load()
+            await viewModel.observe()
         }
     }
     

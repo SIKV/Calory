@@ -26,25 +26,24 @@ final class HomeViewModel {
         self.dayStartHour = appSettings.dayStartHour
     }
     
-    func load() async {
+    func observe() async {
         let today = appSettings.logicalDay(for: .now)
         
         do {
-            let foodList = try await foodRepository.fetch(on: today)
-            
-            totals = TotalsUiModel(
-                kcal: foodList.reduce(0) { $0 + $1.kcal },
-                entries: foodList.count,
-                protein: foodList.reduce(0) { $0 + $1.protein },
-                fat: foodList.reduce(0) { $0 + $1.fat },
-                carbs: foodList.reduce(0) { $0 + $1.carbs },
-                grams: foodList.reduce(0) { $0 + $1.grams }
-            )
-            
-            foodEntries = foodList.map(FoodUiModel.init)
+            for try await foods in foodRepository.foods(on: today) {
+                self.totals = TotalsUiModel(
+                    kcal: foods.reduce(0) { $0 + $1.kcal },
+                    entries: foods.count,
+                    protein: foods.reduce(0) { $0 + $1.protein },
+                    fat: foods.reduce(0) { $0 + $1.fat },
+                    carbs: foods.reduce(0) { $0 + $1.carbs },
+                    grams: foods.reduce(0) { $0 + $1.grams }
+                )
+                
+                self.foodEntries = foods.map(FoodUiModel.init)
+            }
         } catch {
-            // FIXME: Handle errors.
-            foodEntries = []
+            // TODO: Implement.
         }
     }
     
