@@ -8,15 +8,15 @@ enum AddFoodField: CaseIterable, Hashable {
     var title: LocalizedStringResource {
         switch self {
         case .grams: .addFoodWeightEaten
-        case .calories: .calories
-        case .protein: .macronutrientProtein
-        case .fat: .macronutrientFat
-        case .carbs: .macronutrientCarbs
+        case .calories: .commonCalories
+        case .protein: .commonMacronutrientProtein
+        case .fat: .commonMacronutrientFat
+        case .carbs: .commonMacronutrientCarbs
         }
     }
     
     var unit: LocalizedStringResource {
-        self == .calories ? .kilocaloriesShort : .macronutrientUnit
+        self == .calories ? .commonKilocaloriesShort : .commonMacronutrientUnit
     }
     
     var next: AddFoodField? {

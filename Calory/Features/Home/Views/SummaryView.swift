@@ -33,23 +33,23 @@ struct SummaryView: View {
             Divider()
             HStack {
                 MacronutrientStatView(
-                    title: .macronutrientProtein,
+                    title: .commonMacronutrientProtein,
                     value: totals.proteinFormatted,
-                    unit: .macronutrientUnit,
+                    unit: .commonMacronutrientUnit,
                     color: Macronutrient.protein.color,
                 )
                 Spacer()
                 MacronutrientStatView(
-                    title: .macronutrientFat,
+                    title: .commonMacronutrientFat,
                     value: totals.fatFormatted,
-                    unit: .macronutrientUnit,
+                    unit: .commonMacronutrientUnit,
                     color: Macronutrient.fat.color
                 )
                 Spacer()
                 MacronutrientStatView(
-                    title: .macronutrientCarbs,
+                    title: .commonMacronutrientCarbs,
                     value: totals.carbsFormatted,
-                    unit: .macronutrientUnit,
+                    unit: .commonMacronutrientUnit,
                     color: Macronutrient.carbs.color
                 )
             }

@@ -9,7 +9,7 @@ private struct MacroLabel: View {
             Circle()
                 .fill(macro.color)
                 .frame(width: Macronutrient.frameSize / 1.2, height: Macronutrient.frameSize / 1.2)
-            Text(.gramsShortWithValue(value: value))
+            Text(.commonGramsShortWithValue(value: value))
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
@@ -27,12 +27,12 @@ struct FoodEntryView: View {
         HStack {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack {
-                    Text(.kilocaloriesShortWithValue(value: food.kcal))
+                    Text(.commonKilocaloriesShortWithValue(value: food.kcal))
                         .font(.title3.bold())
-                    Text(.dotDelimiter)
+                    Text(.commonDotDelimiter)
                         .font(.title3.bold())
                         .foregroundStyle(.secondary)
-                    Text(.gramsShortWithValue(value: food.grams))
+                    Text(.commonGramsShortWithValue(value: food.grams))
                         .font(.title3)
                         .foregroundStyle(.secondary)
                 }

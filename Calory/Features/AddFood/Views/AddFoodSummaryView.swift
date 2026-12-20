@@ -11,7 +11,7 @@ struct AddFoodSummaryView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(kcal, format: .number.precision(.fractionLength(0...1)))
                     .font(.system(size: 40, weight: .bold))
-                Text(.kilocaloriesShort)
+                Text(.commonKilocaloriesShort)
                     .font(.subheadline.bold())
                     .foregroundStyle(.secondary)
             }
@@ -20,7 +20,7 @@ struct AddFoodSummaryView: View {
                     .fill(Macronutrient.protein.color)
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(protein, format: .number.precision(.fractionLength(0...1)))
-                Text(.macronutrientUnit)
+                Text(.commonMacronutrientUnit)
                 
                 Spacer()
                 
@@ -28,7 +28,7 @@ struct AddFoodSummaryView: View {
                     .fill(Macronutrient.fat.color)
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(fat, format: .number.precision(.fractionLength(0...1)))
-                Text(.macronutrientUnit)
+                Text(.commonMacronutrientUnit)
                 
                 Spacer()
                 
@@ -36,7 +36,7 @@ struct AddFoodSummaryView: View {
                     .fill(Macronutrient.carbs.color)
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(carbs, format: .number.precision(.fractionLength(0...1)))
-                Text(.macronutrientUnit)
+                Text(.commonMacronutrientUnit)
                 
                 Spacer()
             }
