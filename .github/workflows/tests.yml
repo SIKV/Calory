@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+# Cancel an older run when a newer commit lands on the same branch
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.target }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [CaloryTests, CaloryUITests]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show Xcode version and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: Run ${{ matrix.target }}
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Calory.xcodeproj \
+            -scheme Calory \
+            -only-testing:"${{ matrix.target }}" \
+            -destination "platform=iOS Simulator,name=iPhone 17,OS=latest" \
+            -resultBundlePath TestResults.xcresult \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: TestResults-${{ matrix.target }}
+          path: TestResults.xcresult
+          
