@@ -37,9 +37,10 @@ actor SwiftDataFoodRepository: FoodRepository {
     private func load(_ logicalDay: LogicalDay) throws -> [Food] {
         let descriptor = FetchDescriptor<FoodModel>(
             predicate: #Predicate { $0.logicalDay == logicalDay.rawValue },
-            sortBy: [SortDescriptor(\.date)]
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
         )
         
-        return try modelContext.fetch(descriptor).map(\.domain)
+        return try modelContext.fetch(descriptor)
+            .map(\.domain)
     }
 }
