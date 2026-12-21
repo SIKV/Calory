@@ -94,21 +94,7 @@ struct HomeView: View {
                     .padding(.leading, Spacing.xs)
             } else {
                 List {
-                    Section {
-                        ForEach(viewModel.foodEntries) { food in
-                            FoodEntryView(food: food)
-                        }
-                    } header: {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(.homeEntriesTitle)
-                                .font(.title2.bold())
-                            
-                            Spacer()
-                            
-                            Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+                    foodEntriesView
                 }
                 .padding(.leading, Spacing.xs)
             }
@@ -131,24 +117,35 @@ struct HomeView: View {
                 NoFoodLoggedView()
                     .listRowBackground(Color.clear)
             } else {
-                Section {
-                    ForEach(viewModel.foodEntries) { food in
-                        FoodEntryView(food: food)
-                    }
-                } header: {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(.homeEntriesTitle)
-                            .font(.title2.bold())
-                        
-                        Spacer()
-                        
-                        Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                foodEntriesView
             }
         }
         .listStyle(.insetGrouped)
+    }
+    
+    @ViewBuilder
+    private var foodEntriesView: some View {
+        Section {
+            ForEach(viewModel.foodEntries) { food in
+                FoodEntryView(food: food)
+            }
+            .onDelete { offsets in
+                if let index = offsets.first {
+                    let id = viewModel.foodEntries[index].id
+                    Task { await viewModel.deleteFood(id: id) }
+                }
+            }
+        } header: {
+            HStack(alignment: .firstTextBaseline) {
+                Text(.homeEntriesTitle)
+                    .font(.title2.bold())
+                
+                Spacer()
+                
+                Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }
 

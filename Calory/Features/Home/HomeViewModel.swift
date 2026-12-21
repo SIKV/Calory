@@ -49,6 +49,14 @@ final class HomeViewModel {
         }
     }
     
+    func deleteFood(id: UUID) async {
+        do {
+            try await foodRepository.delete(id: id)
+        } catch {
+            // TODO: Implement.
+        }
+    }
+    
     func sendFeedback() async {
         showFeedbackError = await !feedbackService.sendGmailFeedbacklWithFallback()
     }

@@ -30,7 +30,12 @@ actor SwiftDataFoodRepository: FoodRepository {
     }
     
     func delete(id: UUID) throws {
-        try modelContext.delete(model: FoodModel.self, where: #Predicate { $0.id == id })
+        var descriptor = FetchDescriptor<FoodModel>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        
+        guard let model = try modelContext.fetch(descriptor).first else { return }
+        
+        modelContext.delete(model)
         try modelContext.save()
     }
     
