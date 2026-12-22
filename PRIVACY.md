@@ -32,4 +32,4 @@ If this policy changes, the updated version will be published in this file with 
 
 ## Contact
 
-For questions, please open an issue at https://github.com/SIKV/Calory/issues.
+For questions, please contact me at sikv.dev@gmail.com.
