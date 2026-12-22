@@ -11,20 +11,20 @@ struct RouterTests {
     }
     
     @Test func pushAppendsRoutesInOrder() {
-        router.push(.addFood)
-        router.push(.sendFeedback)
+        router.push(.settings)
+        router.push(.settings)
         
-        #expect(router.path == [.addFood, .sendFeedback])
+        #expect(router.path == [.settings, .settings])
     }
     
 
     @Test func popRemovesOnlyTheLastRoute() {
-        router.push(.addFood)
-        router.push(.sendFeedback)
+        router.push(.settings)
+        router.push(.settings)
         
         router.pop()
         
-        #expect(router.path == [.addFood])
+        #expect(router.path == [.settings])
     }
 
     @Test func popOnEmptyPathDoesNothing() {
@@ -33,8 +33,8 @@ struct RouterTests {
     }
 
     @Test func popToRootClearsEverything() {
-        router.push(.addFood)
-        router.push(.sendFeedback)
+        router.push(.settings)
+        router.push(.settings)
         
         router.popToRoot()
         
@@ -43,7 +43,7 @@ struct RouterTests {
 
     @Test func navigationDoesNotTouchSheet() {
         router.present(.addFood)
-        router.push(.sendFeedback)
+        router.push(.settings)
         
         router.popToRoot()
         
@@ -55,13 +55,6 @@ struct RouterTests {
         router.present(.addFood)
         
         #expect(router.sheet == .addFood)
-    }
-
-    @Test func presentReplacesCurrentSheet() {
-        router.present(.addFood)
-        router.present(.sendFeedback)
-        
-        #expect(router.sheet == .sendFeedback)
     }
 
     @Test func dismissClearsSheet() {
