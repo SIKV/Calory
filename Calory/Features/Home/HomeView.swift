@@ -2,7 +2,10 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Router.self) private var router
-    
+    @Environment(\.openURL) private var openURL
+
+    private static let privacyPolicyURL = URL(string: "https://github.com/SIKV/Calory/blob/main/PRIVACY.md")!
+
     @Environment(\.horizontalSizeClass) private var hSize
     @Environment(\.verticalSizeClass) private var vSize
     
@@ -46,7 +49,7 @@ struct HomeView: View {
                         Task { await viewModel.sendFeedback() }
                     }
                     Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
-                        
+                        openURL(Self.privacyPolicyURL)
                     }
                     Divider()
                     Label(.homeMenuVersion(version: viewModel.appVersion), systemImage: .iconInfo)
