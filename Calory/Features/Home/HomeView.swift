@@ -61,6 +61,11 @@ struct HomeView: View {
         } message: {
             Text(.feedbackErrorDescription(email: viewModel.getFeedbackEmail()))
         }
+        .alert(Text(.commonErrorTitle), isPresented: $viewModel.showError) {
+            Button(.commonOk, role: .cancel) {}
+        } message: {
+            Text(.commonErrorDescription)
+        }
         .safeAreaInset(edge: .bottom) {
             Button {
                 router.present(.addFood)

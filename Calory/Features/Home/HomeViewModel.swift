@@ -10,6 +10,7 @@ final class HomeViewModel {
     private(set) var appVersion: String = ""
     
     var showFeedbackError = false
+    var showError = false
     
     private let appSettings: AppSettings
     private let foodRepository: FoodRepository
@@ -45,15 +46,15 @@ final class HomeViewModel {
                     .map(FoodUiModel.init)
             }
         } catch {
-            // TODO: Implement.
+            showError = true
         }
     }
-    
+
     func deleteFood(id: UUID) async {
         do {
             try await foodRepository.delete(id: id)
         } catch {
-            // TODO: Implement.
+            showError = true
         }
     }
     
