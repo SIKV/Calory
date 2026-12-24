@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 @MainActor
 @Observable
@@ -62,6 +63,14 @@ final class HomeViewModel {
         showFeedbackError = await !feedbackService.sendGmailFeedbacklWithFallback()
     }
     
+    func openPrivacyPolicy() async {
+        guard let url = URL(string: privacyPolicyURL),
+              await UIApplication.shared.open(url) else {
+            showError = true
+            return
+        }
+    }
+
     func copyFeedbackEmail() {
         feedbackService.copyFeedbackEmail()
     }

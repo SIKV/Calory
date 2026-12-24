@@ -2,7 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Router.self) private var router
-    
+
     @Environment(\.horizontalSizeClass) private var hSize
     @Environment(\.verticalSizeClass) private var vSize
     
@@ -46,7 +46,7 @@ struct HomeView: View {
                         Task { await viewModel.sendFeedback() }
                     }
                     Button(.homeMenuPrivacy, systemImage: .iconPrivacy) {
-                        
+                        Task { await viewModel.openPrivacyPolicy() }
                     }
                     Divider()
                     Label(.homeMenuVersion(version: viewModel.appVersion), systemImage: .iconInfo)
