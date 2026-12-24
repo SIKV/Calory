@@ -13,8 +13,6 @@ final class HomeViewModel {
     var showFeedbackError = false
     var showError = false
     
-    private static let privacyPolicyURL = URL(string: "https://github.com/SIKV/Calory/blob/main/PRIVACY.md")!
-
     private let appSettings: AppSettings
     private let foodRepository: FoodRepository
     private let feedbackService: FeedbackService
@@ -66,7 +64,7 @@ final class HomeViewModel {
     }
     
     func openPrivacyPolicy() async {
-        guard await UIApplication.shared.open(Self.privacyPolicyURL) else {
+        guard await UIApplication.shared.open(privacyPolicyURL) else {
             showError = true
             return
         }
