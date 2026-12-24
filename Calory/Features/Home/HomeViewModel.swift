@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 @MainActor
 @Observable
@@ -12,6 +13,8 @@ final class HomeViewModel {
     var showFeedbackError = false
     var showError = false
     
+    private static let privacyPolicyURL = URL(string: "https://github.com/SIKV/Calory/blob/main/PRIVACY.md")!
+
     private let appSettings: AppSettings
     private let foodRepository: FoodRepository
     private let feedbackService: FeedbackService
@@ -62,6 +65,13 @@ final class HomeViewModel {
         showFeedbackError = await !feedbackService.sendGmailFeedbacklWithFallback()
     }
     
+    func openPrivacyPolicy() async {
+        guard await UIApplication.shared.open(Self.privacyPolicyURL) else {
+            showError = true
+            return
+        }
+    }
+
     func copyFeedbackEmail() {
         feedbackService.copyFeedbackEmail()
     }
