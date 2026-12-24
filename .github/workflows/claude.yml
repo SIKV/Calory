@@ -37,5 +37,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: '--allowedTools "Bash(gh pr create:*)"'
+          claude_args: |
+            --allowedTools "Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*)"
+            --append-system-prompt "When you finish work on an issue and have pushed a new branch, open the pull request yourself by running gh pr create, with a clear title and a body containing Closes #<issue number>. Do not post a Create PR link. Post the URL of the created pull request instead."
           
