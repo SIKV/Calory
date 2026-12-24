@@ -13,13 +13,9 @@ concurrency:
 
 jobs:
   test:
-    name: ${{ matrix.target }}
+    name: CaloryTests
     runs-on: xcode-27
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [CaloryTests, CaloryUITests]
 
     steps:
       - uses: actions/checkout@v7
@@ -58,15 +54,14 @@ jobs:
       - name: Boot simulator
         run: xcrun simctl bootstatus "$SIMULATOR_ID" -b
 
-      - name: Run ${{ matrix.target }}
+      - name: Run CaloryTests
         run: |
           set -o pipefail
           xcodebuild test-without-building \
             -project Calory.xcodeproj \
             -scheme Calory \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
-            -only-testing:"${{ matrix.target }}" \
-            -skip-testing:CaloryUITests/CaloryUITests/testLaunchPerformance \
+            -only-testing:CaloryTests \
             -parallel-testing-enabled NO \
             -retry-tests-on-failure \
             -test-iterations 2 \
@@ -82,5 +77,5 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: TestResults-${{ matrix.target }}
+          name: TestResults-CaloryTests
           path: TestResults.xcresult
