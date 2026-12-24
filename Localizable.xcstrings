@@ -106,18 +106,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Something Went Wrong"
-          }
-        }
-      }
-    },
-    "common.ok" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+            "value" : "Couldn't Complete That"
           }
         }
       }
@@ -199,6 +188,17 @@
         }
       }
     },
+    "common.ok" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "feedback.button.copyEmail" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -217,17 +217,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "We couldn't open your mail app. Please email us at %(email)@"
-          }
-        }
-      }
-    },
-    "feedback.error.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something Went Wrong"
           }
         }
       }

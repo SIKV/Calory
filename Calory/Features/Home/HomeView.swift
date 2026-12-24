@@ -55,7 +55,7 @@ struct HomeView: View {
                 }
             }
         }
-        .alert(Text(.feedbackErrorTitle), isPresented: $viewModel.showFeedbackError) {
+        .alert(Text(.commonErrorTitle), isPresented: $viewModel.showFeedbackError) {
             Button(.feedbackButtonCopyEmail) { viewModel.copyFeedbackEmail() }
             Button(.commonCancel, role: .cancel) {}
         } message: {
