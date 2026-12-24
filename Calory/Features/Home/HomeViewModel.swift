@@ -64,7 +64,8 @@ final class HomeViewModel {
     }
     
     func openPrivacyPolicy() async {
-        guard await UIApplication.shared.open(privacyPolicyURL) else {
+        guard let url = URL(string: privacyPolicyURL),
+              await UIApplication.shared.open(url) else {
             showError = true
             return
         }

@@ -1,6 +1,6 @@
 import Foundation
 
-let privacyPolicyURL = URL(string: "https://github.com/SIKV/Calory/blob/main/PRIVACY.md")!
+let privacyPolicyURL = "https://github.com/SIKV/Calory/blob/main/PRIVACY.md"
 
 /// "4:00 AM" / "04:00", following the user's locale.
 func label(for hour: Int) -> String {
