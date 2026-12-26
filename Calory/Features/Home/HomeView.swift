@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Router.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
 
     @Environment(\.horizontalSizeClass) private var hSize
     @Environment(\.verticalSizeClass) private var vSize
@@ -77,7 +78,15 @@ struct HomeView: View {
             .controlSize(.large)
         }
         .task {
+            await viewModel.trackCurrentDay()
+        }
+        .task(id: viewModel.logicalDay) {
             await viewModel.observe()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                viewModel.refreshDay()
+            }
         }
     }
     

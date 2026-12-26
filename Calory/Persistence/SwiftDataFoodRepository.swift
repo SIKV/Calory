@@ -26,7 +26,7 @@ actor SwiftDataFoodRepository: FoodRepository {
     
     func add(_ food: Food) throws {
         modelContext.insert(FoodModel(food))
-        try modelContext.save()
+        try saveOrRollback()
     }
     
     func delete(id: UUID) throws {
@@ -36,7 +36,17 @@ actor SwiftDataFoodRepository: FoodRepository {
         guard let model = try modelContext.fetch(descriptor).first else { return }
         
         modelContext.delete(model)
-        try modelContext.save()
+        try saveOrRollback()
+    }
+    
+    /// Drops pending changes when saving fails, so a retry can't apply them twice.
+    private func saveOrRollback() throws {
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
     }
     
     private func load(_ logicalDay: LogicalDay) throws -> [Food] {
