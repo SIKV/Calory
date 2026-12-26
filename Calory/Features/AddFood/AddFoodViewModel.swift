@@ -19,6 +19,9 @@ final class AddFoodViewModel {
     var fatText = ""
     var carbsText = ""
     
+    var showError = false
+    private(set) var isSaving = false
+    
     var per100g: Nutrients {
         Nutrients(
             kcal: Self.parse(kcalText) ?? 0,
@@ -40,12 +43,17 @@ final class AddFoodViewModel {
     }
     
     var canSave: Bool {
-        grams != nil && per100g != .zero
+        !isSaving && grams != nil && per100g != .zero
     }
     
-    func save() async {
+    /// Returns whether the entry was saved. On failure, sets `showError`.
+    func save() async -> Bool {
         let total = total
-        guard let grams = grams else { return }
+        guard canSave, let grams else { return false }
+        
+        isSaving = true
+        defer { isSaving = false }
+        
         let date = Date.now
         
         let food = Food(
@@ -62,8 +70,10 @@ final class AddFoodViewModel {
         
         do {
             try await foodRepository.add(food)
+            return true
         } catch {
-            // FIXME: Handle errors.
+            showError = true
+            return false
         }
     }
     
