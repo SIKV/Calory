@@ -110,12 +110,18 @@ struct AddFoodView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button(role: .confirm) {
                     Task { @MainActor in
-                        await viewModel.save()
-                        router.dismissSheet()
+                        if await viewModel.save() {
+                            router.dismissSheet()
+                        }
                     }
                 }
                 .disabled(!viewModel.canSave)
             }
+        }
+        .alert(Text(.commonErrorTitle), isPresented: $viewModel.showError) {
+            Button(.commonOk, role: .cancel) {}
+        } message: {
+            Text(.commonErrorDescription)
         }
         .safeAreaInset(edge: .bottom) {
             if let field = focusedField {
