@@ -16,7 +16,7 @@ struct AddFoodViewModelTests {
         let viewModel = makeViewModel(repository)
         
         #expect(await viewModel.save())
-        #expect(await repository.added.map(\.kcal) == [300])
+        #expect(repository.added.map(\.kcal) == [300])
         #expect(!viewModel.showError)
     }
     
