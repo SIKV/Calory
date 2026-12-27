@@ -1,0 +1,107 @@
+name: AI Code Review
+
+# Runs when someone with access to the repo comments `/ai-review` on a PR.
+# GitHub always uses the version of this file on the default branch.
+on:
+  issue_comment:
+    types: [created]
+
+# Asking again cancels a review that is still running on the same PR.
+# Any other comment gets a group of its own, so it can't cancel a review.
+concurrency:
+  group: >-
+    code-review-${{
+      github.event.comment.body == '/ai-review' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      github.event.issue.number || github.run_id
+    }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.body == '/ai-review' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    # The agent gives up by itself after about 25 minutes
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+
+    steps:
+      - name: Look up the PR
+        id: pr
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            await github.rest.reactions.createForIssueComment({
+              owner, repo, comment_id: context.payload.comment.id, content: 'eyes',
+            });
+            const { data: pr } = await github.rest.pulls.get({
+              owner, repo, pull_number: context.payload.issue.number,
+            });
+            // Secrets are available here, so keep code from forks out
+            if (pr.head.repo?.full_name !== `${owner}/${repo}`) {
+              core.setFailed('PRs from forks are not reviewed.');
+              return;
+            }
+            core.setOutput('head_sha', pr.head.sha);
+            core.setOutput('base_ref', pr.base.ref);
+
+      # The agent comes from the default branch, so a PR can't change the code that gets the API key
+      - name: Check out the agent
+        uses: actions/checkout@v7
+        with:
+          path: agent
+          persist-credentials: false
+
+      - name: Check out the PR
+        uses: actions/checkout@v7
+        with:
+          path: pr
+          ref: ${{ steps.pr.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          cache-dependency-glob: agent/ReviewAgent/uv.lock
+
+      - name: Run code review
+        working-directory: pr
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BASE_REF: origin/${{ steps.pr.outputs.base_ref }}
+        run: uv run --locked --project ../agent/ReviewAgent ../agent/ReviewAgent/review_agent.py .
+
+      - name: Post review as PR comment
+        env:
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const review = fs.readFileSync('pr/code_review.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: `${review}\n\nReviewed commit: ${process.env.HEAD_SHA}`,
+            });
+
+      # These runs don't show up in the PR's checks, so report failures on the PR
+      - name: Report failure
+        if: failure()
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: context.payload.issue.number,
+              body: `The AI code review failed. [See the run](${run}).`,
+            });

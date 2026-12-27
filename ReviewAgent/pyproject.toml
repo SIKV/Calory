@@ -1,0 +1,9 @@
+[project]
+name = "review-agent"
+version = "0.1.0"
+description = "Reviews the changes on a branch with Gemini"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-antigravity==0.1.7",
+]

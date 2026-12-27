@@ -4,3 +4,6 @@ xcuserdata/
 build/
 DerivedData/
 Config/Local.xcconfig
+__pycache__/
+.venv/
+code_review.md
