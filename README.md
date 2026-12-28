@@ -10,9 +10,36 @@ A simple daily calorie counter for iOS.
 
 </div>
 
-Enter what you ate and Calory adds up the day's calories, protein, fat and carbs. No account, no tracking: your data [stays on your device](PRIVACY.md).
+Enter what you ate and Calory adds up the day's calories, protein, fat and carbs. That's it. No account, no tracking: your data [stays on your device](PRIVACY.md).
+
+<div align="center">
+
+<img src=".github/assets/screenshot-today.webp" width="200" alt="Today screen with the day's calories, macro chart and food entries">
+<img src=".github/assets/screenshot-add-food.webp" width="200" alt="Add Food screen with weight eaten and nutrition per 100 g">
+
+</div>
 
 Built with SwiftUI and SwiftData.
+
+## Architecture
+
+MVVM with a repository layer. Dependencies are created once in `AppDependencies` and passed in through initializers.
+
+| Folder | What's inside |
+| --- | --- |
+| `App` | App entry point and dependencies |
+| `Features` | Screens with their views and view models |
+| `Domain` | Models and the repository protocol |
+| `Persistence` | SwiftData storage and app settings |
+| `Router` | Navigation and sheets |
+| `Shared` | Spacing, icons and common helpers |
+
+## AI teammates
+
+- **`@claude`**: mention it in an issue or PR comment with a request. From an issue, it can write the code and open a PR.
+- **`/ai-review`**: comment this on a PR to get a code review from Gemini. The comment must contain only the command. See [ReviewAgent](ReviewAgent/README.md) for details.
+
+Both are for maintainers only.
 
 ## Contributors
 
