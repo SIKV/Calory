@@ -11,10 +11,10 @@ nonisolated struct TotalsUiModel {
     let carbs: Double
     let carbsFormatted: String
     let grams: String
-    
+
     static let zero = TotalsUiModel(kcal: 0, entries: 0, protein: 0, fat: 0, carbs: 0, grams: 0)
-    
-    init(kcal: Double, entries: Int, protein: Double, fat: Double, carbs: Double,  grams: Double) {
+
+    init(kcal: Double, entries: Int, protein: Double, fat: Double, carbs: Double, grams: Double) {
         self.kcal = kcal.formatted(.number.precision(.fractionLength(0...2)))
         self.entries = entries
         self.protein = protein

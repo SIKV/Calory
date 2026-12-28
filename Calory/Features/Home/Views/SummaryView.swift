@@ -2,11 +2,11 @@ import SwiftUI
 
 struct SummaryView: View {
     private let totals: TotalsUiModel
-    
+
     init(totals: TotalsUiModel) {
         self.totals = totals
     }
-    
+
     var body: some View {
         VStack {
             HStack {
@@ -60,7 +60,7 @@ struct SummaryView: View {
 
 #Preview {
     let totals = TotalsUiModel(kcal: 100, entries: 5, protein: 50, fat: 25, carbs: 25, grams: 300)
-    
+
     SummaryView(
         totals: totals
     )

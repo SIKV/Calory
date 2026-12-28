@@ -3,7 +3,7 @@ import SwiftUI
 struct RouterView: View {
     @State private var router = Router()
     let dependencies: AppDependencies
-    
+
     var body: some View {
         NavigationStack(path: $router.path) {
             HomeView(
@@ -20,7 +20,7 @@ struct RouterView: View {
         }
         .environment(router)
     }
-    
+
     @ViewBuilder
     private func sheetContainer(for sheet: Sheet) -> some View {
         switch sheet {
@@ -33,7 +33,7 @@ struct RouterView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private func destination(for route: Route) -> some View {
         switch route {

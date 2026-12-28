@@ -18,8 +18,11 @@ nonisolated final class FoodModel {
     var protein: Double
     var fat: Double
     var carbs: Double
-    
-    init(id: UUID, date: Date, logicalDay: Int, name: String, grams: Double, kcal: Double, protein: Double, fat: Double, carbs: Double) {
+
+    init(
+        id: UUID, date: Date, logicalDay: Int, name: String, grams: Double, kcal: Double, protein: Double, fat: Double,
+        carbs: Double
+    ) {
         self.id = id
         self.date = date
         self.logicalDay = logicalDay
@@ -46,7 +49,7 @@ extension FoodModel {
             carbs: food.carbs
         )
     }
-    
+
     var domain: Food {
         Food(
             id: id,

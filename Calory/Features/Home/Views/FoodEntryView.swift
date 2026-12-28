@@ -18,11 +18,11 @@ private struct MacroLabel: View {
 
 struct FoodEntryView: View {
     private let food: FoodUiModel
-    
+
     init(food: FoodUiModel) {
         self.food = food
     }
-    
+
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: Spacing.s) {
@@ -62,6 +62,6 @@ struct FoodEntryView: View {
         carbs: 0
     )
     let foodUiModel = FoodUiModel(food: food)
-    
+
     FoodEntryView(food: foodUiModel)
 }

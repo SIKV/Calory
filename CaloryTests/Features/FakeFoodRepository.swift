@@ -1,4 +1,5 @@
 import Foundation
+
 @testable import Calory
 
 final class FakeFoodRepository: FoodRepository, @unchecked Sendable {

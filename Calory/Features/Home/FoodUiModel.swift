@@ -9,7 +9,7 @@ nonisolated struct FoodUiModel: Identifiable, Hashable, Sendable {
     let protein: String
     let fat: String
     let carbs: String
-    
+
     init(food: Food) {
         self.id = food.id
         self.time = food.date.formatted(date: .omitted, time: .shortened)

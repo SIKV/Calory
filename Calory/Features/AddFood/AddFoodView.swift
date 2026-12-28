@@ -4,7 +4,7 @@ import SwiftUI
 
 enum AddFoodField: CaseIterable, Hashable {
     case grams, calories, protein, fat, carbs
-    
+
     var title: LocalizedStringResource {
         switch self {
         case .grams: .addFoodWeightEaten
@@ -14,11 +14,11 @@ enum AddFoodField: CaseIterable, Hashable {
         case .carbs: .commonMacronutrientCarbs
         }
     }
-    
+
     var unit: LocalizedStringResource {
         self == .calories ? .commonKilocaloriesShort : .commonMacronutrientUnit
     }
-    
+
     var next: AddFoodField? {
         let all = Self.allCases
         guard let i = all.firstIndex(of: self), i + 1 < all.count else { return nil }
@@ -32,14 +32,15 @@ struct AddFoodView: View {
     @Environment(Router.self) private var router
     @State private var viewModel: AddFoodViewModel
     @FocusState private var focusedField: AddFoodField?
-    
+
     init(appSettings: AppSettings, foodRepository: FoodRepository) {
-        _viewModel = State(initialValue: AddFoodViewModel(
-            appSettings: appSettings,
-            foodRepository: foodRepository
-        ))
+        _viewModel = State(
+            initialValue: AddFoodViewModel(
+                appSettings: appSettings,
+                foodRepository: foodRepository
+            ))
     }
-    
+
     var body: some View {
         List {
             Section {
@@ -87,10 +88,10 @@ struct AddFoodView: View {
                     focus: $focusedField
                 )
             }
-            
+
             Section(.addFoodSummaryTitle) {
                 let total = viewModel.total
-                
+
                 AddFoodSummaryView(
                     kcal: total.kcal,
                     protein: total.protein,
@@ -152,7 +153,7 @@ struct AddFoodView: View {
 
 #Preview {
     let dependencies = AppDependencies.preview()
-    
+
     AddFoodView(
         appSettings: dependencies.appSettings,
         foodRepository: dependencies.foodRepository
