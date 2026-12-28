@@ -7,6 +7,7 @@
 A simple daily calorie counter for iOS.
 
 [![Tests](https://github.com/SIKV/Calory/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/SIKV/Calory/actions/workflows/tests.yml)
+[![Lint](https://github.com/SIKV/Calory/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/SIKV/Calory/actions/workflows/lint.yml)
 
 </div>
 
