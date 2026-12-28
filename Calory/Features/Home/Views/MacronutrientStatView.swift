@@ -5,7 +5,7 @@ struct MacronutrientStatView: View {
     let value: String
     let unit: LocalizedStringResource
     let color: Color
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack {

@@ -6,24 +6,25 @@ struct HomeView: View {
 
     @Environment(\.horizontalSizeClass) private var hSize
     @Environment(\.verticalSizeClass) private var vSize
-    
+
     @State private var viewModel: HomeViewModel
-    
+
     init(
         appSettings: AppSettings,
         foodRepository: FoodRepository,
         feedbackService: FeedbackService
     ) {
-        _viewModel = State(initialValue: HomeViewModel(
-            appSettings: appSettings,
-            foodRepository: foodRepository,
-            feedbackService: feedbackService
-        ))
+        _viewModel = State(
+            initialValue: HomeViewModel(
+                appSettings: appSettings,
+                foodRepository: foodRepository,
+                feedbackService: feedbackService
+            ))
     }
-    
+
     var body: some View {
         Group {
-            if hSize == .regular || vSize == .compact { // iPad, Duo open, or any phone in landscape.
+            if hSize == .regular || vSize == .compact {  // iPad, Duo open, or any phone in landscape.
                 splitView
             } else {
                 phonePortraitView
@@ -89,7 +90,7 @@ struct HomeView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var splitView: some View {
         HStack(alignment: .top) {
@@ -101,7 +102,7 @@ struct HomeView: View {
                 }
             }
             .padding(.trailing, Spacing.xs)
-            
+
             if viewModel.foodEntries.isEmpty {
                 NoFoodLoggedView()
                     .listRowBackground(Color.clear)
@@ -117,7 +118,7 @@ struct HomeView: View {
         .padding(.horizontal, Spacing.xs * 2)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
-    
+
     @ViewBuilder
     private var phonePortraitView: some View {
         List {
@@ -126,7 +127,7 @@ struct HomeView: View {
                     totals: viewModel.totals
                 )
             }
-            
+
             if viewModel.foodEntries.isEmpty {
                 NoFoodLoggedView()
                     .listRowBackground(Color.clear)
@@ -136,7 +137,7 @@ struct HomeView: View {
         }
         .listStyle(.insetGrouped)
     }
-    
+
     @ViewBuilder
     private var foodEntriesView: some View {
         Section {
@@ -153,9 +154,9 @@ struct HomeView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(.homeEntriesTitle)
                     .font(.title2.bold())
-                
+
                 Spacer()
-                
+
                 Text(.homeEntriesSubtitle(grams: viewModel.totals.grams))
                     .foregroundStyle(.secondary)
             }
@@ -165,7 +166,7 @@ struct HomeView: View {
 
 #Preview {
     let dependencies = AppDependencies.preview()
-    
+
     HomeView(
         appSettings: dependencies.appSettings,
         foodRepository: dependencies.foodRepository,

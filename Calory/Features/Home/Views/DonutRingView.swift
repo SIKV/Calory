@@ -1,16 +1,16 @@
 import SwiftUI
 
 struct DonutRingView: View {
-    
+
     struct Segment {
         let value: Double
         let color: Color
     }
-    
+
     let segments: [Segment]
     var lineWidth: CGFloat = 15
     var gap: Double = 0.01
-    
+
     var body: some View {
         ZStack {
             ForEach(Array(ranges.enumerated()), id: \.offset) { _, r in
@@ -22,7 +22,7 @@ struct DonutRingView: View {
         .rotationEffect(.degrees(-90))
         .padding(lineWidth / 2)
     }
-    
+
     private var ranges: [(start: Double, end: Double, color: Color)] {
         let total = segments.reduce(0) { $0 + $1.value }
         guard total > 0 else { return [] }

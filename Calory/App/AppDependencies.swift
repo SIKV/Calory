@@ -13,12 +13,12 @@ struct AppDependencies {
     static func preview(seed: [Food] = []) -> AppDependencies {
         let container = makeContainer(inMemory: true)
         let context = container.mainContext
-        
+
         for entry in seed {
             context.insert(FoodModel(entry))
         }
         try? context.save()
-        
+
         return make(container: container)
     }
 

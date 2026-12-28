@@ -5,7 +5,7 @@ struct AddFoodSummaryView: View {
     let protein: Double
     let fat: Double
     let carbs: Double
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack(alignment: .firstTextBaseline) {
@@ -21,23 +21,23 @@ struct AddFoodSummaryView: View {
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(protein, format: .number.precision(.fractionLength(0...1)))
                 Text(.commonMacronutrientUnit)
-                
+
                 Spacer()
-                
+
                 Circle()
                     .fill(Macronutrient.fat.color)
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(fat, format: .number.precision(.fractionLength(0...1)))
                 Text(.commonMacronutrientUnit)
-                
+
                 Spacer()
-                
+
                 Circle()
                     .fill(Macronutrient.carbs.color)
                     .frame(width: Macronutrient.frameSize, height: Macronutrient.frameSize)
                 Text(carbs, format: .number.precision(.fractionLength(0...1)))
                 Text(.commonMacronutrientUnit)
-                
+
                 Spacer()
             }
         }

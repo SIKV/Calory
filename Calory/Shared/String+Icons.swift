@@ -11,7 +11,7 @@ extension String {
     static let iconHideKeyboard = "keyboard.chevron.compact.down"
     static let iconMoon = "moon"
     static let iconFood = "fork.knife"
-    
+
     static let allIcons: [String] = [
         .iconMore,
         .iconSettings,
