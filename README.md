@@ -10,16 +10,18 @@ A simple daily calorie counter for iOS.
 
 </div>
 
-Enter what you ate and Calory adds up the day's calories, protein, fat and carbs. That's it. No account, no tracking: your data [stays on your device](PRIVACY.md).
-
 <div align="center">
 
-<img src=".github/assets/screenshot-today.webp" width="200" alt="Today screen with the day's calories, macro chart and food entries">
-<img src=".github/assets/screenshot-add-food.webp" width="200" alt="Add Food screen with weight eaten and nutrition per 100 g">
+Enter what you ate and Calory adds up the day's calories, protein, fat and carbs.<br>
+That's it. No account, no tracking: your data [stays on your device](PRIVACY.md).
+
+<img src=".github/assets/screenshot-today.webp" width="250" alt="Today screen with the day's calories, macro chart and food entries">
+<img src=".github/assets/screenshot-add-food.webp" width="250" alt="Add Food screen with weight eaten and nutrition per 100 g">
+
+<br>
+Built with SwiftUI and SwiftData.
 
 </div>
-
-Built with SwiftUI and SwiftData.
 
 ## Architecture
 
