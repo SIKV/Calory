@@ -18,6 +18,6 @@ Built with SwiftUI and SwiftData.
 
 | Who | Role |
 | --- | --- |
-| [SIKV](https://github.com/SIKV) | Senior Software Engineer |
-| Claude Code | Senior Software Engineer |
-| Gemini | Senior Software Engineer (only reviews code, never writes it) |
+| [SIKV](https://github.com/SIKV) | Senior Software Engineer (Founder) |
+| Claude | Senior Software Engineer (1st Hire) |
+| Gemini | Senior Software Engineer (2nd Hire, Code Reviewer) |
