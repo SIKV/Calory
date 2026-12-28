@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+# Cancel an older run when a newer commit lands on the same branch
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swift-format:
+    name: swift-format
+    runs-on: xcode-27
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same Xcode as tests.yml, since swift-format's rules can change between versions
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -switch /Applications/Xcode_27.2.app
+
+      # To fix failures locally: xcrun swift-format format --in-place --recursive Calory CaloryTests
+      - name: Lint
+        run: xcrun swift-format lint --strict --recursive --parallel Calory CaloryTests
