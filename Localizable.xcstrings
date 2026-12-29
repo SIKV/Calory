@@ -12,6 +12,17 @@
         }
       }
     },
+    "addFood.invalidValue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid number"
+          }
+        }
+      }
+    },
     "addFood.per100g" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -346,9 +357,21 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "kcal · %(entries)lld entries"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "kcal · %(entries)lld entry"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "kcal · %(entries)lld entries"
+                }
+              }
+            }
           }
         }
       }

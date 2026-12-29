@@ -27,6 +27,7 @@ struct AddFoodInputRow<Field: Hashable>: View {
     var style: AddFoodInputRowStyle = .regular
 
     let field: Field
+    var isInvalid = false
     @Binding var text: String
     var focus: FocusState<Field?>.Binding
 
@@ -37,6 +38,13 @@ struct AddFoodInputRow<Field: Hashable>: View {
 
             Text(title)
                 .font(style.titleFont)
+
+            // Don't color the field's text instead: once cleared and retyped, it keeps the old color.
+            if isInvalid {
+                Image(systemName: .iconWarning)
+                    .foregroundStyle(.red)
+                    .accessibilityLabel(Text(.addFoodInvalidValue))
+            }
 
             TextField("0", text: $text)
                 .focused(focus, equals: field)
