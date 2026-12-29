@@ -59,7 +59,7 @@ struct AddFoodView: View {
                     unit: AddFoodField.grams.unit,
                     style: .prominent,
                     field: .grams,
-                    isInvalid: viewModel.isInvalid(.grams),
+                    error: error(for: .grams),
                     text: $viewModel.gramsText,
                     focus: $focusedField
                 )
@@ -70,7 +70,7 @@ struct AddFoodView: View {
                     title: AddFoodField.calories.title,
                     unit: AddFoodField.calories.unit,
                     field: .calories,
-                    isInvalid: viewModel.isInvalid(.calories),
+                    error: error(for: .calories),
                     text: $viewModel.kcalText,
                     focus: $focusedField
                 )
@@ -79,7 +79,7 @@ struct AddFoodView: View {
                     title: AddFoodField.protein.title,
                     unit: AddFoodField.protein.unit,
                     field: .protein,
-                    isInvalid: viewModel.isInvalid(.protein),
+                    error: error(for: .protein),
                     text: $viewModel.proteinText,
                     focus: $focusedField
                 )
@@ -88,7 +88,7 @@ struct AddFoodView: View {
                     title: AddFoodField.fat.title,
                     unit: AddFoodField.fat.unit,
                     field: .fat,
-                    isInvalid: viewModel.isInvalid(.fat),
+                    error: error(for: .fat),
                     text: $viewModel.fatText,
                     focus: $focusedField
                 )
@@ -97,7 +97,7 @@ struct AddFoodView: View {
                     title: AddFoodField.carbs.title,
                     unit: AddFoodField.carbs.unit,
                     field: .carbs,
-                    isInvalid: viewModel.isInvalid(.carbs),
+                    error: error(for: .carbs),
                     text: $viewModel.carbsText,
                     focus: $focusedField
                 )
@@ -162,6 +162,11 @@ struct AddFoodView: View {
         .onAppear {
             focusedField = .grams
         }
+    }
+
+    private func error(for field: AddFoodField) -> LocalizedStringResource? {
+        guard viewModel.isInvalid(field) else { return nil }
+        return .addFoodErrorInvalidValue(max: field.maxValue.formatted(), unit: String(localized: field.unit))
     }
 }
 
