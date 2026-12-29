@@ -51,3 +51,7 @@ Both are for maintainers only.
 | [SIKV](https://github.com/SIKV) | Senior Software Engineer (Founder) |
 | Claude | Senior Software Engineer (1st Hire) |
 | Gemini | Senior Software Engineer (2nd Hire, Code Reviewer) |
+
+## License
+
+Copyright 2026 SIKV. Licensed under the [Apache License 2.0](LICENSE). If you redistribute Calory or a modified version of it, you must keep the credit in [NOTICE](NOTICE).
