@@ -27,13 +27,34 @@ struct AddFoodInputRow<Field: Hashable>: View {
     var style: AddFoodInputRowStyle = .regular
 
     let field: Field
+    /// Shown under the row when the entered value can't be used.
+    var error: LocalizedStringResource?
     @Binding var text: String
     var focus: FocusState<Field?>.Binding
 
+    private let iconWidth: CGFloat = 24
+
     var body: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            inputView
+
+            if let error {
+                Text(error)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    .padding(.leading, iconWidth + Spacing.s)
+            }
+        }
+        .containerShape(Rectangle())
+        .onTapGesture {
+            focus.wrappedValue = field
+        }
+    }
+
+    private var inputView: some View {
+        HStack(spacing: Spacing.s) {
             iconView
-                .frame(width: 24)
+                .frame(width: iconWidth)
 
             Text(title)
                 .font(style.titleFont)
@@ -48,10 +69,6 @@ struct AddFoodInputRow<Field: Hashable>: View {
             Text(unit)
                 .font(style.unitFont)
                 .foregroundStyle(.secondary)
-        }
-        .containerShape(Rectangle())
-        .onTapGesture {
-            focus.wrappedValue = field
         }
     }
 

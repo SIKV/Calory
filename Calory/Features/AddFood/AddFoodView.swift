@@ -19,6 +19,15 @@ enum AddFoodField: CaseIterable, Hashable {
         self == .calories ? .commonKilocaloriesShort : .commonMacronutrientUnit
     }
 
+    /// The largest accepted value. Nutrients are per 100 g; pure fat is about 900 kcal.
+    var maxValue: Double {
+        switch self {
+        case .grams: 10_000
+        case .calories: 1_000
+        case .protein, .fat, .carbs: 100
+        }
+    }
+
     var next: AddFoodField? {
         let all = Self.allCases
         guard let i = all.firstIndex(of: self), i + 1 < all.count else { return nil }
@@ -50,6 +59,7 @@ struct AddFoodView: View {
                     unit: AddFoodField.grams.unit,
                     style: .prominent,
                     field: .grams,
+                    error: error(for: .grams),
                     text: $viewModel.gramsText,
                     focus: $focusedField
                 )
@@ -60,6 +70,7 @@ struct AddFoodView: View {
                     title: AddFoodField.calories.title,
                     unit: AddFoodField.calories.unit,
                     field: .calories,
+                    error: error(for: .calories),
                     text: $viewModel.kcalText,
                     focus: $focusedField
                 )
@@ -68,6 +79,7 @@ struct AddFoodView: View {
                     title: AddFoodField.protein.title,
                     unit: AddFoodField.protein.unit,
                     field: .protein,
+                    error: error(for: .protein),
                     text: $viewModel.proteinText,
                     focus: $focusedField
                 )
@@ -76,6 +88,7 @@ struct AddFoodView: View {
                     title: AddFoodField.fat.title,
                     unit: AddFoodField.fat.unit,
                     field: .fat,
+                    error: error(for: .fat),
                     text: $viewModel.fatText,
                     focus: $focusedField
                 )
@@ -84,6 +97,7 @@ struct AddFoodView: View {
                     title: AddFoodField.carbs.title,
                     unit: AddFoodField.carbs.unit,
                     field: .carbs,
+                    error: error(for: .carbs),
                     text: $viewModel.carbsText,
                     focus: $focusedField
                 )
@@ -148,6 +162,11 @@ struct AddFoodView: View {
         .onAppear {
             focusedField = .grams
         }
+    }
+
+    private func error(for field: AddFoodField) -> LocalizedStringResource? {
+        guard viewModel.isInvalid(field) else { return nil }
+        return .addFoodErrorInvalidValue(max: field.maxValue.formatted(), unit: String(localized: field.unit))
     }
 }
 

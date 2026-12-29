@@ -24,15 +24,15 @@ final class AddFoodViewModel {
 
     var per100g: Nutrients {
         Nutrients(
-            kcal: Self.parse(kcalText) ?? 0,
-            protein: Self.parse(proteinText) ?? 0,
-            fat: Self.parse(fatText) ?? 0,
-            carbs: Self.parse(carbsText) ?? 0
+            kcal: value(of: .calories) ?? 0,
+            protein: value(of: .protein) ?? 0,
+            fat: value(of: .fat) ?? 0,
+            carbs: value(of: .carbs) ?? 0
         )
     }
 
     var grams: Double? {
-        guard let w = Self.parse(gramsText), w > 0 else { return nil }
+        guard let w = value(of: .grams), w > 0 else { return nil }
         return w
     }
 
@@ -43,7 +43,12 @@ final class AddFoodViewModel {
     }
 
     var canSave: Bool {
-        !isSaving && grams != nil && per100g != .zero
+        !isSaving && grams != nil && per100g != .zero && !AddFoodField.allCases.contains(where: isInvalid)
+    }
+
+    /// True when the field has text that isn't a number within the field's limit. Empty fields are valid.
+    func isInvalid(_ field: AddFoodField) -> Bool {
+        !text(of: field).trimmingCharacters(in: .whitespaces).isEmpty && value(of: field) == nil
     }
 
     /// Returns whether the entry was saved. On failure, sets `showError`.
@@ -77,13 +82,29 @@ final class AddFoodViewModel {
         }
     }
 
+    private func text(of field: AddFoodField) -> String {
+        switch field {
+        case .grams: gramsText
+        case .calories: kcalText
+        case .protein: proteinText
+        case .fat: fatText
+        case .carbs: carbsText
+        }
+    }
+
+    private func value(of field: AddFoodField) -> Double? {
+        guard let value = Self.parse(text(of: field)), value <= field.maxValue else { return nil }
+        return value
+    }
+
     /// Accepts both "12.5" and "12,5" (comma-decimal locales)
     private static func parse(_ text: String) -> Double? {
         let normalized =
             text
             .trimmingCharacters(in: .whitespaces)
             .replacingOccurrences(of: ",", with: ".")
-        guard let value = Double(normalized), value >= 0 else { return nil }
-        return value
+        // `Double` also reads "inf", "nan", "1e5" and hex, so allow only digits and a separator.
+        guard normalized.allSatisfy({ "0123456789.".contains($0) }) else { return nil }
+        return Double(normalized)
     }
 }
