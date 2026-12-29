@@ -65,6 +65,7 @@ struct AddFoodInputRow<Field: Hashable>: View {
                 .multilineTextAlignment(.trailing)
                 .font(style.valueFont)
                 .monospacedDigit()
+                .accessibilityLabel(Text(title))
 
             Text(unit)
                 .font(style.unitFont)
