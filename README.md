@@ -6,8 +6,10 @@
 
 A simple daily calorie counter for iOS.
 
-[![Tests](https://github.com/SIKV/Calory/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/SIKV/Calory/actions/workflows/tests.yml)
-[![Lint](https://github.com/SIKV/Calory/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/SIKV/Calory/actions/workflows/lint.yml)
+[![TestFlight](https://img.shields.io/badge/Download_on-TestFlight-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/Q66HmJBk)
+
+[![Tests](https://img.shields.io/github/actions/workflow/status/SIKV/Calory/tests.yml?branch=main&label=Tests&style=for-the-badge)](https://github.com/SIKV/Calory/actions/workflows/tests.yml)
+[![Lint](https://img.shields.io/github/actions/workflow/status/SIKV/Calory/lint.yml?branch=main&label=Lint&style=for-the-badge)](https://github.com/SIKV/Calory/actions/workflows/lint.yml)
 
 </div>
 
